@@ -16,7 +16,7 @@ I am setting permissions for below directories inside `/opt/company-app/` using 
 ### 1.1.1 Check current permission
 
 ```bash
-ls -ld /opt/company-app/application_files`
+ls -ld /opt/company-app/application_files
 ```
 
 ### 1.1.2 Output for 1.1.1
@@ -45,7 +45,7 @@ ls -ld /opt/company-app/applications_files
 drwxr-xr-x 2 root developers 4096 Dec  4 12:13 application_files/
 ```
 
-### 1.1.6 Adding `devops` group with `rx` permission
+### 1.1.6 Adding `devops` group with `rwx` permission
 
 ```bash
 sudo setfacl -m g:devops:rwx /opt/company-app/application_files
