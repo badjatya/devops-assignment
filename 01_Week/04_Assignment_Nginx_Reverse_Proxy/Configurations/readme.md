@@ -204,3 +204,43 @@ Paste it
 </body>
 </html>
 ```
+
+## 17. Ensure backend ports are not publically exposed
+
+I am making sure only port `80` is accessible and not any other port.
+
+### 17.1 Command to check
+
+```bash
+sudo ss -tulnp
+```
+
+### 17.2 Output for 17.1
+
+```txt
+LISTEN 0 511 127.0.0.1:3000 0.0.0.0:* users:(("node",pid=1234))
+LISTEN 0 511 127.0.0.1:5000 0.0.0.0:* users:(("node",pid=1235))
+LISTEN 0 511 0.0.0.0:80   0.0.0.0:* users:(("nginx",pid=1000))
+```
+
+> Only nginx port is exposed as it has `0.0.0.0` while FE and BE have `127.0.0.1`
+
+## 18. Enable automatic startup Nginx
+
+### 18.1 Command to start nginx
+
+```bash
+sudo systemctl enable nginx
+```
+
+### 18.2 Start Nginx
+
+```bash
+sudo systemctl start nginx
+```
+
+### 18.3 Command to verify nginx
+
+```bash
+sudo systemctl is-enabled nginx
+```
